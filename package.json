@@ -1,35 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
-
-* { box-sizing: border-box; }
-html, body { padding: 0; margin: 0; }
-body { font-family: 'Inter', sans-serif; background: #121214; color: #ECE8E1; }
-.fc-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
-.fc-mono { font-family: 'IBM Plex Mono', monospace; }
-::selection { background: #FF5A1F; color: #121214; }
-
-input, textarea, select {
-  font-family: 'Inter', sans-serif; background: #1C1D22; border: 1px solid #33343B;
-  color: #ECE8E1; border-radius: 4px; padding: 9px 11px; font-size: 14px; width: 100%; outline: none;
-}
-input:focus, textarea:focus, select:focus { border-color: #FF5A1F; }
-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #A8A6A0; display: block; margin-bottom: 6px; }
-button { font-family: 'Inter', sans-serif; cursor: pointer; }
-a { color: #FF5A1F; }
-
-.btn-primary { background: #FF5A1F; color: #121214; border: none; border-radius: 4px; padding: 13px 26px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
-.btn-primary:hover { background: #ff6f3d; }
-.btn-primary:disabled { opacity: 0.5; cursor: default; }
-.btn-ghost { background: transparent; color: #ECE8E1; border: 1px solid #33343B; border-radius: 4px; padding: 10px 18px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
-.btn-ghost:hover { border-color: #ECE8E1; }
-.btn-mint { background: #3ED0C4; color: #121214; border: none; border-radius: 4px; padding: 11px 20px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
-.btn-mint:hover { background: #5adfd4; }
-.btn-mint:disabled { opacity: 0.5; cursor: default; }
-.btn-x { background: transparent; border: none; color: #A8A6A0; font-size: 18px; line-height: 1; }
-.btn-x:hover { color: #FF5A1F; }
-.link-quiet { color: #5B5C63; font-size: 11px; text-decoration: none; background: none; border: none; cursor: pointer; }
-.link-quiet:hover { color: #A8A6A0; }
-
-@media print {
-  .no-print { display: none !important; }
-  body { background: white !important; color: black !important; }
+{
+  "name": "the-lifting-ape",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "next": "^14.2.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
 }
