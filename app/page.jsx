@@ -61,7 +61,16 @@ export default function Home() {
                 <span style={{ color: "#A8A6A0", fontSize: 12 }}>{p.per}</span>
               </div>
               <p style={{ color: "#A8A6A0", fontSize: 13, marginTop: 12, lineHeight: 1.5, minHeight: 56 }}>{p.desc}</p>
-              <Link href="/apply" className="btn-ghost" style={{ width: "100%", marginTop: 8, display: "block", textAlign: "center", textDecoration: "none", boxSizing: "border-box" }}>Apply for this plan</Link>
+              <ul style={{ listStyle: "none", padding: 0, margin: "14px 0 0", display: "flex", flexDirection: "column", gap: 8 }}>
+                {p.features.map((f) => (
+                  <li key={f} style={{ fontSize: 13, color: "#ECE8E1", display: "flex", gap: 8, alignItems: "flex-start" }}>
+                    <span style={{ color: "#3ED0C4" }}>✓</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/apply" className="btn-ghost" style={{ width: "100%", marginTop: 16, display: "block", textAlign: "center", textDecoration: "none", boxSizing: "border-box" }}>Apply for this plan</Link>
+              <a href={p.stripeLink} target="_blank" rel="noopener noreferrer" className="btn-mint" style={{ width: "100%", marginTop: 8, display: "block", textAlign: "center", textDecoration: "none", boxSizing: "border-box" }}>Subscribe with Stripe</a>
             </div>
           ))}
         </div>

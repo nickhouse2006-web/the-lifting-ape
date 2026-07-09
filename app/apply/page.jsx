@@ -94,11 +94,52 @@ export default function ApplyPage() {
         </div>
         <div>
           <label>Plan you're interested in</label>
-          <select value={form.interestedPlan} onChange={(e) => set({ interestedPlan: e.target.value })}>
-            {PLANS.map((p) => (
-              <option key={p.key} value={p.key}>{p.name} — ${p.price}{p.per}</option>
-            ))}
-          </select>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {PLANS.map((p) => {
+              const selected = form.interestedPlan === p.key;
+              return (
+                <div
+                  key={p.key}
+                  onClick={() => set({ interestedPlan: p.key })}
+                  style={{
+                    cursor: "pointer",
+                    background: selected ? "#1C1D22" : "transparent",
+                    border: selected ? "1px solid #FF5A1F" : "1px solid #33343B",
+                    borderRadius: 8, padding: 18, position: "relative",
+                  }}
+                >
+                  {p.featured && <div style={{ position: "absolute", top: -11, left: 16, background: "#FF5A1F", color: "#121214", fontSize: 10, fontWeight: 700, padding: "2px 10px", borderRadius: 20, textTransform: "uppercase", letterSpacing: "0.05em" }}>Most popular</div>}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                    <div className="fc-display" style={{ fontSize: 22 }}>{p.name}</div>
+                    <div>
+                      <span className="fc-mono" style={{ fontSize: 20, fontWeight: 600 }}>${p.price}</span>
+                      <span style={{ color: "#A8A6A0", fontSize: 12 }}>{p.per}</span>
+                    </div>
+                  </div>
+                  <div style={{ color: "#A8A6A0", fontSize: 12, marginTop: 2, textTransform: "uppercase", letterSpacing: "0.04em" }}>{p.freq}</div>
+                  <p style={{ color: "#A8A6A0", fontSize: 13, marginTop: 10, lineHeight: 1.5 }}>{p.desc}</p>
+                  <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "flex", flexDirection: "column", gap: 6 }}>
+                    {p.features.map((f) => (
+                      <li key={f} style={{ fontSize: 13, color: "#ECE8E1", display: "flex", gap: 8, alignItems: "flex-start" }}>
+                        <span style={{ color: "#3ED0C4" }}>✓</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={p.stripeLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="btn-mint"
+                    style={{ width: "100%", marginTop: 14, display: "block", textAlign: "center", textDecoration: "none", boxSizing: "border-box" }}
+                  >
+                    Subscribe with Stripe
+                  </a>
+                </div>
+              );
+            })}
+          </div>
         </div>
         <div>
           <label>Goal</label>
