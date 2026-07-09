@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "The Lifting Ape",
-  description: "Personal training — coached by Nick",
+  title: "The Lifting Ape — Personal Training",
+  description: "Custom training and nutrition coaching.",
 };
 
 export default function RootLayout({ children }) {
